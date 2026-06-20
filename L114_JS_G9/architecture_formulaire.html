@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contact</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="architecture_formulaire_G9.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <form id="contact">
+      <fieldset>
+        <!--remplacer avec div ?-->
+        <!--Mettre le scénario dans le commentaire du dépôt : Une agence web qui crée des sites web ou bien fait des refontes de sites déjà existant, peut être contacté via un formulaire sur leur site pour pouvoir demander leur service-->
+        <h1>Contactez-nous</h1>
+        <br />
+        <b
+          ><label for="prenom">Prénom <span>&#42;</span></label></b
+        >
+        <br />
+        <br />
+        <input type="text" id="prenom" size="40" placeholder="" />
+        <!--remplacer placeholder par innerhtml en js-->
+        <br />
+        <br />
+        <b
+          ><label for="nom">Nom <span>&#42;</span></label></b
+        >
+        <br />
+        <br />
+        <input type="text" id="nom" size="40" placeholder="" />
+        <!--mettre en css un focus rouge si erreur de saisie-->
+        <br />
+        <br />
+        <b
+          ><label for="email">E-mail <span>&#42;</span></label></b
+        >
+        <br />
+        <br />
+        <input type="text" id="email" size="80" placeholder="" />
+        <!--type="email" comment obliger à mettre @ en js ?-->
+        <br />
+        <br />
+        <b><label for="telephone">Numéro de téléphone</label></b>
+        <br />
+        <br />
+        <input type="text" id="telephone" size="80" placeholder="" />
+        <br />
+        <br />
+        <b><label for="societe">Société</label></b>
+        <br />
+        <br />
+        <input type="text" id="societe" size="80" placeholder="" />
+        <br />
+        <br />
+        <b
+          ><label for="sujet">Sujet <span>&#42;</span></label></b
+        >
+        <br />
+        <br />
+        <select id="sujet">
+          <option value="" disabled selected hidden>
+            Choisissez votre formule
+          </option>
+          <option value="refonte">Refonte d'un site web</option>
+          <option value="creation">Création d'un site web</option>
+        </select>
+        <!--mettre un choix-->
+        <br />
+        <br />
+        <b
+          ><label for="message">Message <span>&#42;</span></label></b
+        >
+        <br />
+        <br />
+        <textarea id="message" name="message" rows="8" cols="78"></textarea>
+        <br />
+        <br />
+        <p>
+          Les informations obtenues à partir de ce formulaire seront transmises
+          uniquement à notre entreprise, elles ne seront en aucun cas divulguées
+          à des tiers.
+        </p>
+        <br />
+        <input
+          class="envoyer"
+          type="submit"
+          value="Envoyer"
+          aria-label="Envoyer"
+        />
+        <!--changer taille du bouton (+ grand)-->
+      </fieldset>
+    </form>
+
+    <script>
+      // dès que la page charge, focus sur le prenom (vu sur w3c)
+      window.onload = function () {
+        document.getElementById("prenom").focus();
+      };
+
+      //pour rempacer le texte de placeholder
+      var placeholder_prenom = (document.getElementById("prenom").placeholder =
+        "Jean");
+      var placeholder_nom = (document.getElementById("nom").placeholder =
+        "Dupont");
+      var placeholder_email = (document.getElementById("email").placeholder =
+        "jeandupont@exemple.com");
+      var placeholder_num_tel = (document.getElementById(
+        "telephone"
+      ).placeholder = "0690807060");
+      var placeholder_societe = (document.getElementById(
+        "societe"
+      ).placeholder = "Nom de votre société");
+
+      //mettre premiere lettre en majuscule
+
+      var majuscule_prenom = document.getElementById("prenom");
+      majuscule_prenom.addEventListener("input", majuscule); //ajoute un event pour quand on saisie une valeur dans la case
+
+      var majuscule_nom = document.getElementById("nom");
+      majuscule_nom.addEventListener("input", majuscule);
+
+      var majuscule_message = document.getElementById("message");
+      majuscule_message.addEventListener("input", majuscule);
+
+      function majuscule() {
+        var premiere_lettre_prenom = majuscule_prenom.value;
+        majuscule_prenom.value =
+          premiere_lettre_prenom[0].toUpperCase() +
+          premiere_lettre_prenom.slice(1);
+
+        var premiere_lettre_nom = majuscule_nom.value;
+        majuscule_nom.value =
+          premiere_lettre_nom[0].toUpperCase() + premiere_lettre_nom.slice(1);
+
+        var premiere_lettre_message = majuscule_message.value;
+        majuscule_message.value =
+          premiere_lettre_message[0].toUpperCase() +
+          premiere_lettre_message.slice(1);
+      }
+      //majuscule(); -> si on appel la fonction ça n'empêche pas l'envoie ?
+
+      //pour vérifier le num de tél
+      var input_tel = document.getElementById("telephone");
+      //blur pour quand on n'est plus sur le champ
+      input_tel.addEventListener("blur", tel_incorrect);
+
+      function tel_incorrect() {
+        //isNan (verifie si valeur pas un chiffre), avec ! c'est le contraire
+        if (input_tel.value.length != 10 && !isNaN(input_tel.value)) {
+          alert(
+            "Veuillez saisir un numéro de téléphone contenant 10 chiffres (au minimum 5 chiffres)"
+          );
+          //Ne pas mettre de focus car champ pas obligatoire
+        } else if (isNaN(input_tel.value)) {
+          input_tel.value = ""; //pour supprimer quand c incorrect
+          alert(
+            "Veuillez saisir uniquement des chiffres pour le numéro de téléphone"
+          );
+        }
+      }
+
+      //pour remplacer required
+      var formulaire = document.getElementById("contact");
+      contact.addEventListener("submit", required);
+
+      function required(non_envoyer) {
+        let prenom = document.getElementById("prenom");
+        let nom = document.getElementById("nom");
+        let email = document.getElementById("email");
+        let sujet = document.getElementById("sujet");
+        let message = document.getElementById("message");
+
+        //let valeur_obligatoire = document.querySelectorAll("required");
+        //Comment faire pour selectionner tous les champs ?
+
+        if (prenom.value == "") {
+          prenom.style.outlineColor = "red"; //pour changer de couleur la bordure (marche sur chrome mais pas les autres navigateurs ?)
+          prenom.focus(); // permet de focus pour chaque champ vide
+          alert("Veuillez renseigner votre prénom");
+          non_envoyer.preventDefault(); // pour ne pas envoyer le formulaire
+        } else if (nom.value == "") {
+          nom.style.outlineColor = "red"; //pour changer de couleur la bordure
+          nom.focus();
+          alert("Veuillez renseigner votre nom");
+          non_envoyer.preventDefault(); // pour ne pas envoyer le formulaire
+        } else if (email.value == "") {
+          email.style.outlineColor = "red"; //pour changer de couleur la bordure
+          email.focus();
+          alert("Veuillez renseigner votre e-mail");
+          non_envoyer.preventDefault(); // pour ne pas envoyer le formulaire
+        } else if (sujet.value == "") {
+          sujet.style.outlineColor = "red"; //pour changer de couleur la bordure
+          sujet.focus();
+          alert("Veuillez renseigner la formule que vous souhaitez");
+          non_envoyer.preventDefault(); // pour ne pas envoyer le formulaire
+        } else if (message.value.length <= 30) {
+          message.style.outlineColor = "red"; //pour changer de couleur la bordure
+          message.focus();
+          alert("Veuillez écrire votre message (minimum 20 mots)");
+          non_envoyer.preventDefault(); // pour ne pas envoyer le formulaire
+        }
+      }
+      required(non_envoyer); //appel de la fonction
+    </script>
+  </body>
+</html>
